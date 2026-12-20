@@ -49,7 +49,9 @@ class Line:
         return self
 
 
-def solve(input_data: list[str]) -> int:
+def solve(input_data: list[str] | str) -> int:
+    if isinstance(input_data, str):
+        input_data = [input_data]
     lengths = [len(Line.from_str(string).process()) for string in input_data]
     return sum(lengths)
 
@@ -61,4 +63,4 @@ if __name__ == "__main__":
 
     print(solve(input_data))
 
-    print(solve(["".join(input_data)]))
+    print(solve("".join(input_data)))
