@@ -43,7 +43,7 @@ class Line:
             return cls(pos=self.pos, length=1)
         for n in range(self.n_keys, self.length):
             sets = {k: {a % n for a in v} for k, v in self.pos.items()}
-            all_pos = [v for pos in sets.values() for v in pos]
+            all_pos = [*pos for pos in sets.values()]
             if is_unique(all_pos):
                 return cls(pos={k: list(v) for k, v in sets.items()}, length=n)
         return self
